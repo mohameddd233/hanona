@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+  <title>🌸 HANONA · Senior Year</title>
+  <!-- Font & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ========== ROOT – كيوت باستيل ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
+    }
+
+    :root {
+      --bg: #fcf4f9;
+      --surface: #fff5fb;
+      --card: rgba(255, 240, 248, 0.7);
+      --glass: rgba(255, 255, 255, 0.5);
+      --border: rgba(255, 182, 193, 0.25);
+      --text: #4a2e3f;
+      --text-dim: #b28a9e;
+      --pink: #f7a1c4;
+      --soft-pink: #ffd9e6;
+      --lavender: #d9b8e0;
+      --mint: #b5e6d8;
+      --gold: #f7d794;
+      --shadow: 0 12px 30px rgba(200, 120, 150, 0.15);
+      --radius: 28px;
+      --radius-sm: 18px;
+      --transition: 0.25s ease;
+    }
+
+    .light {
+      --bg: #fcf4f9;
+      --surface: #fff5fb;
+      --card: rgba(255, 240, 248, 0.7);
+      --text: #4a2e3f;
+      --text-dim: #b28a9e;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0 14px 80px 14px;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* ===== سكرول ناعم ===== */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--soft-pink);
+      border-radius: 20px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--pink);
+      border-radius: 20px;
+    }
+
+    /* ===== لayout ===== */
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .flex {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* ===== كروت زجاجية ناعمة ===== */
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      box-shadow: var(--shadow);
+      transition: all var(--transition);
+    }
+    .glass:hover {
+      border-color: var(--pink);
+      transform: translateY(-2px);
+    }
+
+    /* ===== هيدر ===== */
+    .main-header {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+    .main-header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .main-header h1 i {
+      color: var(--pink);
+      margin-left: 6px;
+    }
+    .subhead {
+      color: var(--text-dim);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .live-time {
+      font-size: 0.9rem;
+      background: var(--glass);
+      padding: 4px 14px;
+      border-radius: 40px;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+
+    /* ===== إحصائيات ===== */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .stat-item {
+      background: var(--glass);
+      border-radius: var(--radius-sm);
+      padding: 10px 6px;
+      text-align: center;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(4px);
+    }
+    .stat-item i {
+      font-size: 1.2rem;
+      color: var(--pink);
+    }
+    .stat-number {
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .stat-label {
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* ===== أزرار كيوت ===== */
+    .btn {
+      background: var(--pink);
+      border: none;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 12px rgba(247, 161, 196, 0.3);
+    }
+    .btn i {
+      font-size: 0.9rem;
+    }
+    .btn:hover {
+      transform: scale(1.03);
+      background: #f8b0cd;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: var(--soft-pink);
+      border-color: var(--pink);
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #4a2e3f;
+      box-shadow: 0 4px 12px rgba(247, 215, 148, 0.3);
+    }
+    .btn-sm {
+      padding: 4px 12px;
+      font-size: 0.7rem;
+    }
+    .btn-mint {
+      background: var(--mint);
+      color: #2e4a40;
+    }
+
+    /* ===== تبويب ===== */
+    .page {
+      display: none;
+      animation: fade 0.3s ease;
+    }
+    .page.active {
+      display: block;
+    }
+    @keyframes fade {
+      0% {
+        opacity: 0.3;
+        transform: translateY(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== ناف بار سفلي ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 0 env(safe-area-inset-bottom, 6px) 0;
+      z-index: 999;
+      box-shadow: 0 -6px 24px rgba(200, 120, 150, 0.08);
+    }
+    .bottom-nav button {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      padding: 4px 6px;
+      cursor: pointer;
+      transition: var(--transition);
+      border-radius: 16px;
+      font-weight: 500;
+    }
+    .bottom-nav button i {
+      font-size: 1.4rem;
+    }
+    .bottom-nav button.active {
+      color: var(--pink);
+      font-weight: 600;
+    }
+    .bottom-nav button.active i {
+      color: var(--pink);
+      text-shadow: 0 0 12px rgba(247, 161, 196, 0.3);
+    }
+
+    /* ===== كروت المواد ===== */
+    .subject-card {
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--glass);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      border: 1px solid var(--border);
+    }
+    .subject-card:hover {
+      border-color: var(--lavender);
+      transform: translateY(-3px);
+    }
+    .subject-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subject-header i {
+      font-size: 1.6rem;
+      color: var(--pink);
+    }
+    .progress-bar {
+      height: 5px;
+      background: var(--soft-pink);
+      border-radius: 20px;
+      margin: 8px 0 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--pink);
+      border-radius: 20px;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* ===== مؤقت ===== */
+    .timer-display {
+      font-size: 2.8rem;
+      font-weight: 300;
+      letter-spacing: 3px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .study-session {
+      background: var(--glass);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin: 6px 0;
+      border: 1px solid var(--border);
+    }
+
+    /* ===== مودال ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(60, 30, 45, 0.4);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--surface);
+      max-width: 420px;
+      width: 94%;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-box h2 {
+      margin-bottom: 14px;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .modal-box input,
+    .modal-box select,
+    .modal-box textarea {
+      width: 100%;
+      padding: 10px 14px;
+      margin: 6px 0 12px 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .modal-box input:focus,
+    .modal-box select:focus,
+    .modal-box textarea:focus {
+      border-color: var(--pink);
+    }
+    .modal-box textarea {
+      min-height: 60px;
+      resize: vertical;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    /* ===== متنوع ===== */
+    .badge {
+      background: var(--soft-pink);
+      color: #4a2e3f;
+      border-radius: 40px;
+      padding: 2px 12px;
+      font-size: 0.65rem;
+      font-weight: 600;
+    }
+    .badge-mint {
+      background: var(--mint);
+      color: #2e4a40;
+    }
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 24px;
+      border-radius: 60px;
+      border: 1px solid var(--pink);
+      box-shadow: var(--shadow);
+      z-index: 2000;
+      animation: slideUp 0.3s ease;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    @keyframes slideUp {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+    .empty-state {
+      color: var(--text-dim);
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9rem;
+    }
+    .mt-2 {
+      margin-top: 14px;
+    }
+    .mb-1 {
+      margin-bottom: 8px;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .w-full {
+      width: 100%;
+    }
+    .gap-2 {
+      gap: 10px;
+    }
+
+    /* ===== ريسبونسيف ===== */
+    @media (max-width: 420px) {
+      .stat-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+      }
+      .stat-number {
+        font-size: 1.1rem;
+      }
+      .main-header h1 {
+        font-size: 1.3rem;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (min-width: 600px) {
+      .app-container {
+        max-width: 560px;
+      }
+    }
+
+    /* ===== زينة خفيفة ===== */
+    .sparkle {
+      color: var(--gold);
+      font-size: 0.8rem;
+    }
+    .emoji-big {
+      font-size: 1.6rem;
+    }
+    .quote-icon {
+      color: var(--pink);
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container" id="app">
+
+    <!-- ===== هيدر ===== -->
+    <header class="main-header flex-between">
+      <div>
+        <h1><i class="fas fa-🌸"></i> HANONA</h1>
+        <div class="subhead">Senior Year 🎀</div>
+      </div>
+      <div class="flex">
+        <span class="live-time" id="liveDateTime"></span>
+        <button class="btn btn-sm btn-outline" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+      </div>
+    </header>
+
+    <!-- ===== رسالة تحفيزية ===== -->
+    <div class="glass" style="margin: 10px 0; text-align: center; padding: 12px;">
+      <i class="fas fa-quote-right quote-icon"></i>
+      <span id="motivationText" style="font-weight: 500;">كل يوم خطوة أقرب لهدفك 💕</span>
+    </div>
+
+    <!-- ===== إحصائيات ===== -->
+    <div class="stat-grid" id="statsGrid">
+      <div class="stat-item"><i class="fas fa-book-open"></i><div class="stat-number" id="statSubjects">0</div><div class="stat-label">مواد</div></div>
+      <div class="stat-item"><i class="fas fa-check-circle"></i><div class="stat-number" id="statDone">0</div><div class="stat-label">مكتمل اليوم</div></div>
+      <div class="stat-item"><i class="fas fa-hourglass-half"></i><div class="stat-number" id="statRemain">0</div><div class="stat-label">متبقي</div></div>
+      <div class="stat-item"><i class="fas fa-fire"></i><div class="stat-number" id="statStreak">0</div><div class="stat-label">Streak</div></div>
+      <div class="stat-item"><i class="fas fa-clock"></i><div class="stat-number" id="statHours">0</div><div class="stat-label">ساعات</div></div>
+      <div class="stat-item"><i class="fas fa-bullseye"></i><div class="stat-number" id="statProgress">0%</div><div class="stat-label">إنجاز</div></div>
+    </div>
+
+    <!-- ===== أزرار سريعة ===== -->
+    <div style="display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap;">
+      <button class="btn" onclick="openModal('task')"><i class="fas fa-plus"></i> مهمة</button>
+      <button class="btn btn-gold" onclick="openModal('exam')"><i class="fas fa-calendar-plus"></i> امتحان</button>
+      <button class="btn btn-mint" onclick="openModal('subject')"><i class="fas fa-folder-plus"></i> مادة</button>
+    </div>
+
+    <!-- ===== صفحات ===== -->
+    <!-- الرئيسية -->
+    <div id="pageDashboard" class="page active">
+      <div class="grid-2">
+        <div class="glass"><h3 style="font-size:1rem;"><i class="fas fa-tasks" style="color:var(--pink);"></i> خطة اليوم</h3><div id="todayTasks"><div class="empty-state">✨ لا مهام اليوم</div></div></div>
+        <div class="glass"><h3 style="font-size:1rem;"><i class="fas fa-clock" style="color:var(--pink);"></i> جلسة</h3>
+          <div class="flex"><select id="timerSubject" class="w-full" style="background:var(--bg);border:1px solid var(--border);border-radius:40px;padding:6px 12px;color:var(--text);font-size:0.8rem;"></select></div>
+          <div class="timer-display text-center" id="timerDisplay">00:00</div>
+          <div class="flex" style="justify-content:center;">
+            <button class="btn" id="timerStartBtn"><i class="fas fa-play"></i> ابدأ</button>
+            <button class="btn btn-outline" id="timerStopBtn"><i class="fas fa-stop"></i> إيقاف</button>
+          </div>
+        </div>
+      </div>
+      <div class="glass mt-2"><h3 style="font-size:1rem;"><i class="fas fa-calendar-alt" style="color:var(--pink);"></i> أقرب امتحان</h3><div id="nearestExam"><span class="text-dim">💭 لا يوجد</span></div></div>
+    </div>
+
+    <!-- المواد -->
+    <div id="pageSubjects" class="page"><h2 style="font-size:1.3rem;"><i class="fas fa-book" style="color:var(--pink);"></i> المواد</h2><div id="subjectList" class="grid-3 mt-2"></div></div>
+
+    <!-- المهام -->
+    <div id="pageTasks" class="page"><h2 style="font-size:1.3rem;"><i class="fas fa-list-check" style="color:var(--pink);"></i> مهام اليوم</h2><div id="taskList" class="mt-2"></div></div>
+
+    <!-- التحليلات -->
+    <div id="pageAnalytics" class="page"><h2 style="font-size:1.3rem;"><i class="fas fa-chart-pie" style="color:var(--pink);"></i> الإحصائيات</h2><div id="analyticsContent" class="glass mt-2"></div></div>
+
+    <!-- المزيد -->
+    <div id="pageMore" class="page"><h2 style="font-size:1.3rem;"><i class="fas fa-ellipsis-h" style="color:var(--pink);"></i> المزيد</h2>
+      <div class="grid-2 mt-2">
+        <div class="glass" onclick="openModal('goal')" style="cursor:pointer;"><i class="fas fa-bullseye" style="color:var(--pink);"></i> الأهداف</div>
+        <div class="glass" onclick="openModal('note')" style="cursor:pointer;"><i class="fas fa-pencil-alt" style="color:var(--pink);"></i> ملاحظات</div>
+        <div class="glass" onclick="openModal('achievements')" style="cursor:pointer;"><i class="fas fa-trophy" style="color:var(--gold);"></i> الإنجازات</div>
+        <div class="glass" onclick="document.getElementById('pageDashboard').click();" style="cursor:pointer;"><i class="fas fa-home" style="color:var(--pink);"></i> الرئيسية</div>
+      </div>
+      <div class="glass mt-2"><h4>🏆 إنجازاتي</h4><div id="achievementList"><span class="text-dim">استمري في المذاكرة 💪</span></div></div>
+    </div>
+
+    <!-- ===== ناف بار سفلي ===== -->
+    <nav class="bottom-nav">
+      <button class="active" data-page="pageDashboard"><i class="fas fa-home"></i> الرئيسية</button>
+      <button data-page="pageSubjects"><i class="fas fa-book"></i> المواد</button>
+      <button data-page="pageTasks"><i class="fas fa-tasks"></i> المهام</button>
+      <button data-page="pageAnalytics"><i class="fas fa-chart-bar"></i> إحصائيات</button>
+      <button data-page="pageMore"><i class="fas fa-ellipsis-h"></i> المزيد</button>
+    </nav>
+  </div>
+
+  <!-- ===== مودال ===== -->
+  <div class="modal-overlay" id="modalOverlay"><div class="modal-box" id="modalBox"></div></div>
+
+  <script>
+    // ====== البيانات ======
+    let data = { subjects: [], tasks: [], sessions: [], exams: [], goals: [], notes: [], achievements: [], streak: 0, lastStudyDate: '' };
+    const STORAGE_KEY = 'senior_year_data_kawaii';
+    function loadData() { const d = localStorage.getItem(STORAGE_KEY); if (d) { data = JSON.parse(d); } else { resetData(); } }
+    function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    function resetData() { data = { subjects: [], tasks: [], sessions: [], exams: [], goals: [], notes: [], achievements: [], streak: 0, lastStudyDate: '' }; saveData(); }
+
+    // ====== مساعدات ======
+    function today() { return new Date().toISOString().slice(0, 10); }
+    function nowTime() { return new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); }
+    function formatDate(d) { return new Date(d).toLocaleDateString('ar-EG'); }
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+    // ====== رسائل تحفيزية ======
+    const quotes = [
+      "كل يوم خطوة أقرب لهدفك 💕", "ابدأ الآن، حتى لو بخطوة صغيرة 🌸", "مستقبلك بيتبني من مذاكرة النهارده ✨",
+      "الوقت اللي بتضيعه النهارده، هتتمنى ترجعه بكرة 💭", "ابدأ، وبعدها الحماس هييجي 🚀",
+      "مش لازم تكوني الأفضل النهارده، بس لازم تكوني أحسن من امبارح 🌷"
+    ];
+    document.getElementById('motivationText').innerText = quotes[Math.floor(Math.random() * quotes.length)];
+
+    // ====== ساعة ======
+    function updateClock() {
+      const d = new Date();
+      document.getElementById('liveDateTime').innerHTML = `${d.toLocaleDateString('ar-EG')} · ${nowTime()}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // ====== الثيم ======
+    function toggleTheme() { document.body.classList.toggle('light'); }
+
+    // ====== التنقل ======
+    document.querySelectorAll('.bottom-nav button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(this.dataset.page).classList.add('active');
+      });
+    });
+
+    // ====== مودال ======
+    function openModal(type, extra) {
+      const overlay = document.getElementById('modalOverlay');
+      const box = document.getElementById('modalBox');
+      let html = `<h2>${type === 'task' ? '📝 مهمة جديدة' : type === 'exam' ? '📆 امتحان جديد' : type === 'subject' ? '📚 مادة جديدة' : type === 'goal' ? '🎯 هدف جديد' : type === 'note' ? '📓 ملاحظة جديدة' : '🏆 إنجازاتي'}</h2>`;
+      if (type === 'task') {
+        html += `<select id="modalTaskSubject" style="width:100%;padding:8px;background:var(--bg);border:1px solid var(--border);border-radius:12px;color:var(--text);">${data.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select>
+        <input id="modalTaskTitle" placeholder="المهمة" />
+        <input id="modalTaskTime" type="time" value="08:00" />
+        <input id="modalTaskDuration" placeholder="المدة (دقائق)" value="45" />
+        <div class="modal-actions"><button class="btn" onclick="addTaskFromModal()">إضافة</button><button class="btn btn-outline" onclick="closeModal()">إلغاء</button></div>`;
+      } else if (type === 'exam') {
+        html += `<input id="modalExamTitle" placeholder="اسم الامتحان" />
+        <select id="modalExamSubject" style="width:100%;padding:8px;background:var(--bg);border:1px solid var(--border);border-radius:12px;color:var(--text);">${data.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select>
+        <input id="modalExamDate" type="date" value="${today()}" />
+        <input id="modalExamTime" type="time" value="10:00" />
+        <textarea id="modalExamNote" placeholder="ملاحظات"></textarea>
+        <div class="modal-actions"><button class="btn" onclick="addExamFromModal()">إضافة</button><button class="btn btn-outline" onclick="closeModal()">إلغاء</button></div>`;
+      } else if (type === 'subject') {
+        html += `<input id="modalSubjectName" placeholder="اسم المادة" />
+        <input id="modalSubjectIcon" placeholder="أيقونة (مثل: fa-flask)" value="fa-atom" />
+        <div class="modal-actions"><button class="btn" onclick="addSubjectFromModal()">إضافة</button><button class="btn btn-outline" onclick="closeModal()">إلغاء</button></div>`;
+      } else if (type === 'goal') {
+        html += `<input id="modalGoalTitle" placeholder="الهدف" />
+        <select id="modalGoalSubject" style="width:100%;padding:8px;background:var(--bg);border:1px solid var(--border);border-radius:12px;color:var(--text);">${data.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select>
+        <input id="modalGoalStart" type="date" value="${today()}" />
+        <input id="modalGoalEnd" type="date" value="${today()}" />
+        <div class="modal-actions"><button class="btn" onclick="addGoalFromModal()">إضافة</button><button class="btn btn-outline" onclick="closeModal()">إلغاء</button></div>`;
+      } else if (type === 'note') {
+        html += `<textarea id="modalNoteText" placeholder="اكتبي ملاحظتك الجميلة..."></textarea><div class="modal-actions"><button class="btn" onclick="addNoteFromModal()">حفظ</button><button class="btn btn-outline" onclick="closeModal()">إلغاء</button></div>`;
+      } else if (type === 'achievements') {
+        html += `<div id="achievementModalList">${data.achievements.map(a => `🏆 ${a}`).join('<br>') || '✨ لسه ما فيش إنجازات، لكنك قادرة!'}</div><button class="btn btn-outline" onclick="closeModal()">إغلاق</button>`;
+      }
+      box.innerHTML = html;
+      overlay.classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+    // ====== إضافة من المودال ======
+    function addTaskFromModal() {
+      const subjectId = document.getElementById('modalTaskSubject').value;
+      const title = document.getElementById('modalTaskTitle').value.trim();
+      const time = document.getElementById('modalTaskTime').value;
+      const duration = parseInt(document.getElementById('modalTaskDuration').value) || 45;
+      if (!title) return toast('✏️ اكتبي اسم المهمة');
+      data.tasks.push({ id: uid(), subjectId, title, time, duration, status: 'pending', date: today() });
+      saveData();
+      renderAll();
+      closeModal();
+      toast('✅ تمت الإضافة');
+    }
+
+    function addExamFromModal() {
+      const title = document.getElementById('modalExamTitle').value.trim();
+      const subjectId = document.getElementById('modalExamSubject').value;
+      const date = document.getElementById('modalExamDate').value;
+      const time = document.getElementById('modalExamTime').value;
+      const note = document.getElementById('modalExamNote').value;
+      if (!title) return toast('📌 أدخلي اسم الامتحان');
+      data.exams.push({ id: uid(), title, subjectId, date, time, note });
+      saveData();
+      renderAll();
+      closeModal();
+      toast('📆 تم إضافة الامتحان');
+    }
+
+    function addSubjectFromModal() {
+      const name = document.getElementById('modalSubjectName').value.trim();
+      const icon = document.getElementById('modalSubjectIcon').value.trim() || 'fa-book';
+      if (!name) return toast('📚 أدخلي اسم المادة');
+      data.subjects.push({ id: uid(), name, icon, lessons: [] });
+      saveData();
+      renderAll();
+      closeModal();
+      toast('📚 تمت إضافة المادة');
+    }
+
+    function addGoalFromModal() {
+      const title = document.getElementById('modalGoalTitle').value.trim();
+      const subjectId = document.getElementById('modalGoalSubject').value;
+      const start = document.getElementById('modalGoalStart').value;
+      const end = document.getElementById('modalGoalEnd').value;
+      if (!title) return toast('🎯 اكتبي الهدف');
+      data.goals.push({ id: uid(), title, subjectId, start, end, progress: 0 });
+      saveData();
+      renderAll();
+      closeModal();
+      toast('🎯 تم إضافة الهدف');
+    }
+
+    function addNoteFromModal() {
+      const text = document.getElementById('modalNoteText').value.trim();
+      if (!text) return toast('📝 اكتبي ملاحظة');
+      data.notes.push({ id: uid(), text, date: today() });
+      saveData();
+      renderAll();
+      closeModal();
+      toast('📓 تم حفظ الملاحظة');
+    }
+
+    // ====== مؤقت المذاكرة ======
+    let timerInterval = null,
+      timerSeconds = 0,
+      timerRunning = false,
+      timerSubject = '';
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').innerText = `${m}:${s}`;
+    }
+
+    document.getElementById('timerStartBtn').addEventListener('click', function() {
+      if (timerRunning) return;
+      const sel = document.getElementById('timerSubject');
+      timerSubject = sel.value;
+      if (!timerSubject) return toast('🌸 اختاري مادة');
+      timerRunning = true;
+      timerInterval = setInterval(() => { timerSeconds++;
+        updateTimerDisplay(); }, 1000);
+      this.innerHTML = '<i class="fas fa-play"></i> جاري...';
+      toast('⏱️ بدأت الجلسة');
+    });
+
+    document.getElementById('timerStopBtn').addEventListener('click', function() {
+      if (!timerRunning && timerSeconds === 0) return toast('ما بدأتيش جلسة');
+      clearInterval(timerInterval);
+      timerRunning = false;
+      document.getElementById('timerStartBtn').innerHTML = '<i class="fas fa-play"></i> ابدأ';
+      if (timerSeconds < 10) return toast('⏳ جلسة قصيرة جداً');
+      const hours = (timerSeconds / 3600).toFixed(2);
+      data.sessions.push({ id: uid(), subjectId: timerSubject, date: today(), start: 'now', end: 'now', duration: timerSeconds,
+        note: '' });
+      if (data.lastStudyDate !== today()) { data.streak++;
+        data.lastStudyDate = today(); }
+      checkAchievements();
+      saveData();
+      renderAll();
+      toast(`⏱️ تم تسجيل ${Math.floor(timerSeconds / 60)} دقيقة`);
+      timerSeconds = 0;
+      updateTimerDisplay();
+    });
+
+    // ====== الإنجازات ======
+    function checkAchievements() {
+      const totalSessions = data.sessions.length;
+      const totalHours = data.sessions.reduce((a, b) => a + b.duration, 0) / 3600;
+      const completedSubjects = data.subjects.filter(s => s.lessons?.every(l => l.status === 'done')).length;
+      const goalsDone = data.goals.filter(g => g.progress >= 100).length;
+      const addAch = (name) => { if (!data.achievements.includes(name)) { data.achievements.push(name);
+          toast(`🏆 إنجاز جديد: ${name}`); } };
+      if (totalSessions >= 1) addAch('أول جلسة مذاكرة');
+      if (data.streak >= 7) addAch('🔥 7 أيام متتالية');
+      if (data.streak >= 30) addAch('🔥 30 يوم');
+      if (completedSubjects >= 1) addAch('📚 إنهاء أول مادة');
+      if (goalsDone >= 1) addAch('🎯 إكمال أول هدف');
+      if (totalHours >= 10) addAch('⏱️ 10 ساعات مذاكرة');
+      if (totalHours >= 50) addAch('⏱️ 50 ساعة مذاكرة');
+      if (totalHours >= 100) addAch('🏆 100 ساعة مذاكرة');
+      saveData();
+    }
+
+    // ====== عرض ======
+    function renderAll() {
+      renderStats();
+      renderSubjects();
+      renderTasks();
+      renderAnalytics();
+      renderExams();
+      renderAchievements();
+      renderTimerSubjects();
+      renderTodayTasks();
+    }
+
+    function renderStats() {
+      const total = data.subjects.length;
+      const doneToday = data.tasks.filter(t => t.date === today() && t.status === 'done').length;
+      const remain = data.tasks.filter(t => t.date === today() && t.status !== 'done').length;
+      const totalHours = (data.sessions.reduce((a, b) => a + b.duration, 0) / 3600).toFixed(1);
+      const prog = data.subjects.length ? Math.round(data.subjects.reduce((acc, s) => {
+        const lessons = s.lessons || [];
+        const done = lessons.filter(l => l.status === 'done').length;
+        return acc + (lessons.length ? done / lessons.length : 0);
+      }, 0) / data.subjects.length * 100) : 0;
+      document.getElementById('statSubjects').innerText = total;
+      document.getElementById('statDone').innerText = doneToday;
+      document.getElementById('statRemain').innerText = remain;
+      document.getElementById('statStreak').innerText = data.streak;
+      document.getElementById('statHours').innerText = totalHours;
+      document.getElementById('statProgress').innerText = prog + '%';
+    }
+
+    function renderSubjects() {
+      const container = document.getElementById('subjectList');
+      if (!data.subjects.length) { container.innerHTML = '<div class="empty-state">🌸 أضيفي مادة جديدة</div>'; return; }
+      container.innerHTML = data.subjects.map(s => {
+        const lessons = s.lessons || [];
+        const done = lessons.filter(l => l.status === 'done').length;
+        const total = lessons.length || 1;
+        const pct = Math.round(done / total * 100);
+        return `<div class="subject-card" onclick="viewSubject('${s.id}')">
+          <div class="subject-header"><i class="fas ${s.icon || 'fa-book'}"></i><strong>${s.name}</strong></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div style="font-size:0.75rem;color:var(--text-dim);">${done}/${total} دروس · ${pct}%</div>
+        </div>`;
+      }).join('');
+    }
+
+    function viewSubject(id) {
+      const s = data.subjects.find(x => x.id === id);
+      if (!s) return;
+      const lessons = s.lessons || [];
+      const html = `<h3>🌸 ${s.name}</h3><div>${lessons.map((l, i) => `<div class="study-session flex-between"><span>${l.title}</span><span><span class="badge">${l.status || 'لم يبدأ'}</span> <button class="btn btn-sm btn-outline" onclick="updateLesson('${s.id}','${i}')">تحديث</button></span></div>`).join('') || '<div class="empty-state">✨ لا دروس</div>'}</div>
+      <div class="flex mt-2"><input id="newLessonInput" placeholder="اسم الدرس" /><button class="btn btn-sm" onclick="addLesson('${s.id}')">أضيفي</button></div>`;
+      const overlay = document.getElementById('modalOverlay');
+      document.getElementById('modalBox').innerHTML = html;
+      overlay.classList.add('open');
+    }
+
+    function addLesson(sid) {
+      const inp = document.getElementById('newLessonInput');
+      const title = inp.value.trim();
+      if (!title) return toast('📖 اكتبي اسم الدرس');
+      const s = data.subjects.find(x => x.id === sid);
+      if (!s) return;
+      if (!s.lessons) s.lessons = [];
+      s.lessons.push({ title, status: 'لم يبدأ' });
+      saveData();
+      renderAll();
+      closeModal();
+      toast('✅ تم إضافة الدرس');
+    }
+
+    function updateLesson(sid, idx) {
+      const s = data.subjects.find(x => x.id === sid);
+      if (!s) return;
+      const l = s.lessons[idx];
+      const statuses = ['لم يبدأ', 'جاري', 'تم'];
+      const next = statuses[(statuses.indexOf(l.status) + 1) % statuses.length];
+      l.status = next;
+      saveData();
+      renderAll();
+      viewSubject(sid);
+    }
+
+    function renderTasks() {
+      const container = document.getElementById('taskList');
+      const tasks = data.tasks.filter(t => t.date === today());
+      if (!tasks.length) { container.innerHTML = '<div class="empty-state">🌸 ما فيش مهام اليوم</div>'; return; }
+      container.innerHTML = tasks.map(t => {
+        const sub = data.subjects.find(s => s.id === t.subjectId);
+        return `<div class="study-session flex-between"><span><strong>${sub?.name || 'مادة'}</strong> · ${t.title} · ${t.time} (${t.duration} د)</span>
+        <span><span class="badge ${t.status === 'done' ? 'badge-mint' : ''}">${t.status === 'done' ? '✅ مكتملة' : t.status === 'ongoing' ? '🟡 جاري' : '⬜ لم تبدأ'}</span>
+        <button class="btn btn-sm btn-outline" onclick="toggleTask('${t.id}')">تغيير</button></span></div>`;
+      }).join('');
+    }
+
+    function toggleTask(id) {
+      const t = data.tasks.find(x => x.id === id);
+      if (!t) return;
+      const statuses = ['pending', 'ongoing', 'done'];
+      const next = statuses[(statuses.indexOf(t.status) + 1) % statuses.length];
+      t.status = next;
+      saveData();
+      renderAll();
+    }
+
+    function renderTodayTasks() {
+      const container = document.getElementById('todayTasks');
+      const tasks = data.tasks.filter(t => t.date === today()).slice(0, 4);
+      container.innerHTML = tasks.map(t => `<div>🌸 ${t.time} · ${t.title}</div>`).join('') || '<div class="empty-state">✨ لا مهام اليوم</div>';
+    }
+
+    function renderExams() {
+      const container = document.getElementById('nearestExam');
+      const now = new Date();
+      const upcoming = data.exams.filter(e => new Date(e.date) >= now).sort((a, b) => new Date(a.date) - new Date(b.date));
+      if (!upcoming.length) { container.innerHTML = '<span class="text-dim">💭 لا يوجد امتحانات</span>'; return; }
+      const e = upcoming[0];
+      const diff = Math.ceil((new Date(e.date) - now) / (1000 * 60 * 60 * 24));
+      container.innerHTML = `<strong>${e.title}</strong> · ${formatDate(e.date)} · باقي ${diff} يوم`;
+    }
+
+    function renderAnalytics() {
+      const container = document.getElementById('analyticsContent');
+      const totalHours = (data.sessions.reduce((a, b) => a + b.duration, 0) / 3600).toFixed(1);
+      const days = new Set(data.sessions.map(s => s.date)).size;
+      const subHours = data.subjects.map(s => {
+        const h = data.sessions.filter(se => se.subjectId === s.id).reduce((a, b) => a + b.duration, 0) / 3600;
+        return { name: s.name, hours: h };
+      });
+      container.innerHTML = `<div class="grid-2"><div>🌸 إجمالي ساعات: ${totalHours}</div><div>📅 أيام المذاكرة: ${days}</div></div>
+      <div class="mt-2">📚 ساعات كل مادة: ${subHours.map(sh => `${sh.name}: ${sh.hours.toFixed(1)} س`).join(' | ')}</div>
+      <div class="mt-2">✅ المهام المكتملة: ${data.tasks.filter(t=>t.status==='done').length}</div>`;
+    }
+
+    function renderAchievements() {
+      document.getElementById('achievementList').innerHTML = data.achievements.map(a => `🏆 ${a}`).join(' ') || '💪 استمري في المذاكرة';
+    }
+
+    function renderTimerSubjects() {
+      const sel = document.getElementById('timerSubject');
+      sel.innerHTML = data.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    }
+
+    // ====== توست ======
+    function toast(msg) {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.innerText = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2800);
+    }
+
+    // ====== بدء ======
+    loadData();
+    renderAll();
+    document.getElementById('modalOverlay').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+    console.log('🌸 HANONA  · Senior Year System (Kawaii)');
+  </script>
+</body>
+</html>
